@@ -1,0 +1,21 @@
+{
+  "name": "sto-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт автосервісу із записом у Telegram",
+  "main": "server.js",
+  "scripts": {
+    "make-env": "node -e \"const fs=require('fs'); if(!fs.existsSync('.env')) fs.copyFileSync('.env.example','.env')\"",
+    "start": "node server.js",
+    "predev": "npm run --silent make-env",
+    "dev": "node --env-file=.env server.js",
+    "prechat-id": "npm run --silent make-env",
+    "chat-id": "node --env-file=.env chat-id.js"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
