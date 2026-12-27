@@ -29,5 +29,8 @@ module.exports = function renderPage(fileName, defaultUrl) {
       .join("; "),
   };
   const html = fs.readFileSync(path.join(__dirname, "public", fileName), "utf8");
-  return html.replace(/{{(\w+)}}/g, (match, key) => escapeHtml(values[key] ?? ""));
+  return html
+    // У файлах пишемо data-colors, бо style із дужками редактор вважає помилкою
+    .replace("data-colors=", "style=")
+    .replace(/{{(\w+)}}/g, (match, key) => escapeHtml(values[key] ?? ""));
 };
