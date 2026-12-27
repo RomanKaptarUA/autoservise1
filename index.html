@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- Зібрано командою npm run build. Змінюйте файли в папці public -->
+<!-- Слова у подвійних дужках сервер замінює даними з config.js -->
+<html data-no-server lang="uk" style="--background: #171213; --text: #f7f2f1; --accent: #93213f; --accent-light: #e8b4bd">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Автосервіс, вул. Автомобільна, 12</title>
+  <meta name="description" content="Діагностика, ТО, ходова, гальма, двигун, електрика, шиномонтаж і кондиціонер.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Вигляд посилання в месенджерах -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Автосервіс, вул. Автомобільна, 12">
+  <meta property="og:description" content="Діагностика, ТО, ходова, гальма, двигун, електрика, шиномонтаж і кондиціонер.">
+  <meta property="og:url" content="https://romankaptarua.github.io/autoservise1/">
+
+  <meta name="theme-color" content="#171213">
+  <link rel="icon" href="public/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+  <link rel="stylesheet" href="public/style.css">
+</head>
+<body>
+
+  <!-- ===== Набір іконок ===== -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <main id="main">
+    <!-- ===== Перший екран ===== -->
+    <div class="hero" id="hero">
+      <div class="hero__bg" aria-hidden="true"><img src="public/images/hero.webp" width="1600" height="1068" alt="" fetchpriority="high"></div>
+      <div class="hero__text">
+        <p class="hero__place">вул. Автомобільна, 12</p>
+        <h1>Діагностика, ТО, ходова, гальма, двигун, електрика, шиномонтаж і кондиціонер.</h1>
+        <div class="hero__buttons">
+          <button class="button" type="button" data-book>Записатися</button>
+          <a class="button button--outline" href="tel:+380000000000">Подзвонити</a>
+          <a class="button button--outline" href="#contacts">Де ми знаходимось</a>
+        </div>
+        <div class="pills" id="hero-pills"></div>
+      </div>
+    </div>
+
+    <!-- Марки авто й роботи біжать рядком -->
+    <div class="brands" aria-hidden="true"><div class="brands__track" id="brands"></div></div>
+
+    <section class="block" id="services">
+      <h2>Послуги</h2>
+      <div class="cards" id="services-list"></div>
+    </section>
+
+    <!-- Відгуки: видно лише тоді, коли вони є в config.js -->
+    <section class="block" id="reviews" hidden>
+      <h2>Відгуки клієнтів</h2>
+      <div class="reviews" id="reviews-list"></div>
+    </section>
+
+    <section class="block block--split" id="faq">
+      <div class="block__side"><h2>Питання</h2></div>
+      <div class="faq" id="faq-list"></div>
+    </section>
+
+    <section class="block" id="contacts">
+      <div class="contacts glow">
+        <div>
+          <h2>Контакти</h2>
+          <a class="contacts__phone" href="tel:+380000000000">+380 00 000 00 00</a>
+          <p>вул. Автомобільна, 12</p>
+          <p class="links" id="contact-links"></p>
+        </div>
+        <div class="contacts__hours">
+          <h3>Графік роботи</h3>
+          <ul id="hours"></ul>
+          <button class="button" type="button" data-book>Записатися <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a href="privacy.html">Політика конфіденційності</a></footer>
+
+  <!-- ===== Кнопки внизу на телефоні ===== -->
+  <div class="mobile-bar mobile-bar--hidden" id="mobile-bar">
+    <a class="button button--outline" href="tel:+380000000000">Подзвонити</a>
+    <button class="button" type="button" data-book>Записатися</button>
+  </div>
+
+  <!-- ===== Вікно запису ===== -->
+  <dialog class="booking" id="booking" aria-labelledby="booking-title">
+    <div class="booking__top">
+      <div>
+        <h2 id="booking-title">Запис на ремонт</h2>
+        <p>Це заявка. Майстер підтвердить час дзвінком</p>
+      </div>
+      <button class="booking__close" id="booking-close" type="button" aria-label="Закрити"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <form id="form" novalidate>
+      <ol class="stepper" id="stepper" aria-label="Кроки запису">
+        <li aria-current="step">Послуги</li>
+        <li>Авто</li>
+        <li>Час і контакти</li>
+      </ol>
+
+      <!-- Крок 1 -->
+      <div class="step" data-step="1">
+        <h3 tabindex="-1">Які послуги потрібні?</h3>
+        <ul class="chosen" id="form-services"></ul>
+        <p class="chosen__total" id="form-total"></p>
+        <div class="add-service">
+          <label for="service-select">Додати послугу</label>
+          <div class="add-service__row">
+            <select id="service-select"></select>
+            <button class="button button--outline" id="service-add" type="button">Додати</button>
+          </div>
+        </div>
+        <p class="error" id="error-services" role="alert"></p>
+      </div>
+
+      <!-- Крок 2 -->
+      <div class="step" data-step="2" hidden>
+        <h3 tabindex="-1">Розкажіть про авто</h3>
+        <div class="fields">
+          <div class="field">
+            <label for="brand">Марка</label>
+            <select id="brand" name="brand" aria-describedby="error-brand"></select>
+            <p class="error" id="error-brand"></p>
+          </div>
+          <div class="field" id="brand-other-field" hidden>
+            <label for="brandOther">Напишіть марку</label>
+            <input id="brandOther" name="brandOther" maxlength="40" autocomplete="off" aria-describedby="error-brandOther">
+            <p class="error" id="error-brandOther"></p>
+          </div>
+          <div class="field">
+            <label for="model">Модель</label>
+            <input id="model" name="model" maxlength="40" autocomplete="off" aria-describedby="error-model">
+            <p class="error" id="error-model"></p>
+          </div>
+          <div class="field">
+            <label for="year">Рік випуску</label>
+            <input id="year" name="year" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="error-year">
+            <p class="error" id="error-year"></p>
+          </div>
+          <div class="field">
+            <label for="plate">Держномер <span class="optional">(необов'язково)</span></label>
+            <input id="plate" name="plate" maxlength="12" autocomplete="off" aria-describedby="error-plate">
+            <p class="error" id="error-plate"></p>
+          </div>
+          <div class="field field--wide">
+            <label for="problem">Що сталося або що треба зробити</label>
+            <textarea id="problem" name="problem" rows="4" maxlength="500" aria-describedby="problem-count error-problem"></textarea>
+            <p class="hint" id="problem-count">0 з 500 символів</p>
+            <p class="error" id="error-problem"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Крок 3 -->
+      <div class="step" data-step="3" hidden>
+        <h3 tabindex="-1">Коли вам зручно?</h3>
+        <fieldset class="choice" aria-describedby="error-date">
+          <legend>Дата</legend>
+          <div class="days" id="days"></div>
+          <p class="error" id="error-date"></p>
+        </fieldset>
+        <fieldset class="choice" aria-describedby="error-time">
+          <legend>Бажаний час</legend>
+          <p class="hint" id="slots-hint">Спершу оберіть дату</p>
+          <div class="slots" id="slots"></div>
+          <p class="error" id="error-time"></p>
+        </fieldset>
+        <div class="fields">
+          <div class="field">
+            <label for="name">Ваше ім'я</label>
+            <input id="name" name="name" maxlength="60" autocomplete="name" aria-describedby="error-name">
+            <p class="error" id="error-name"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="+380 XX XXX XX XX" aria-describedby="error-phone">
+            <p class="error" id="error-phone"></p>
+          </div>
+          <div class="field field--wide">
+            <label class="consent">
+              <input id="consent" name="consent" type="checkbox" aria-describedby="error-consent">
+              <span>Погоджуюся на обробку моїх даних для запису на ремонт. <a class="text-link" href="privacy.html" target="_blank">Політика конфіденційності</a></span>
+            </label>
+            <p class="error" id="error-consent"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Пастка для спам-ботів, людина її не бачить -->
+      <div class="trap" aria-hidden="true">
+        <label for="website2">Не заповнюйте це поле</label>
+        <input id="website2" name="website2" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div class="form-buttons">
+        <button class="button button--outline" id="back" type="button" hidden>Назад</button>
+        <button class="button" id="next" type="submit">Далі</button>
+      </div>
+    </form>
+
+
+    <!-- Підсумок після відправки -->
+    <div class="result" id="result" hidden>
+      <h3 id="result-title" tabindex="-1"></h3>
+      <p id="result-text"></p>
+      <p class="telegram" id="telegram-message" hidden></p>
+      <dl class="summary" id="summary"></dl>
+      <button class="button" id="result-close" type="button">Готово</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">Щоб записатися, подзвоніть: <a href="tel:+380000000000">+380 00 000 00 00</a></p></noscript>
+
+  <script src="public/config.js"></script>
+  <script src="public/script.js"></script>
+</body>
+</html>

@@ -6,8 +6,9 @@
   "main": "server.js",
   "scripts": {
     "make-env": "node -e \"const fs=require('fs'); if(!fs.existsSync('.env')) fs.copyFileSync('.env.example','.env')\"",
+    "build": "node build-pages.js",
     "start": "node server.js",
-    "predev": "npm run --silent make-env",
+    "predev": "npm run --silent make-env && npm run --silent build",
     "dev": "node --env-file=.env server.js",
     "prechat-id": "npm run --silent make-env",
     "chat-id": "node --env-file=.env chat-id.js"

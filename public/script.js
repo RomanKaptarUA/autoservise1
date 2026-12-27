@@ -379,6 +379,12 @@ function showSlots() {
 }
 
 async function sendBooking() {
+  // GitHub Pages: сервера немає, заявку прийняти нікому
+  if ("noServer" in document.documentElement.dataset) {
+    $("#form-error").textContent = `На цій версії сайту онлайн-запис не працює, заявку не надіслано. Подзвоніть: ${CONFIG.phone}`;
+    return;
+  }
+
   const button = $("#next");
   const brand = $("#brand").value;
   const booking = {

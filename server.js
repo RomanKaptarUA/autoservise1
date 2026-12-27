@@ -1,8 +1,8 @@
 // Сервер: віддає сайт і надсилає заявки в Telegram
-const fs = require("node:fs");
 const path = require("node:path");
 const express = require("express");
 const CONFIG = require("./public/config.js");
+const renderPage = require("./render.js");
 
 const PORT = process.env.PORT || 3000;
 const BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
@@ -39,35 +39,10 @@ app.use((req, res, next) => {
 
 // ---------- Сторінки ----------
 
-// Робить текст безпечним для вставки в HTML
-function escapeHtml(text) {
-  return String(text)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-// Підставляє дані з config.js замість {{НАЗВ}} у HTML-файлі.
-// Завдяки цьому назву й опис бачать пошуковики та месенджери.
+// Дані з config.js у сторінку підставляє render.js
 function sendPage(fileName) {
   return (req, res) => {
-    const siteUrl = (CONFIG.siteUrl || `${req.protocol}://${req.get("host")}`).replace(/\/$/, "");
-    const values = {
-      NAME: CONFIG.name || "Автосервіс",
-      TITLE: `${CONFIG.name || "Автосервіс"}, ${CONFIG.address}`,
-      DESCRIPTION: CONFIG.description,
-      PHONE: CONFIG.phone,
-      PHONE_LINK: CONFIG.phone.replace(/[^\d+]/g, ""),
-      ADDRESS: CONFIG.address,
-      SITE_URL: siteUrl,
-      ROBOTS: CONFIG.hideFromGoogle ? "noindex, nofollow" : "index, follow",
-      COLORS: Object.entries(CONFIG.colors)
-        .map(([name, color]) => `--${name}: ${color}`)
-        .join("; "),
-    };
-    const html = fs.readFileSync(path.join(PUBLIC_DIR, fileName), "utf8");
-    res.type("html").send(html.replace(/{{(\w+)}}/g, (match, key) => escapeHtml(values[key] ?? "")));
+    res.type("html").send(renderPage(fileName, `${req.protocol}://${req.get("host")}`));
   };
 }
 
